@@ -699,8 +699,8 @@ These high-fidelity technical presentations provide granular deep dives into spe
 ### 2.6 AI-Generated Audio Podcasts (NotebookLM)
 These audio summaries provide deep-dive verbal discussions of the architecture, key decisions, and principles behind the Vision 2026 blueprint. They are optimized for platform engineers, SREs, and architects who prefer audio-based learning.
 
-- **Infrastructure Baseline (English):** [01_Engineering_the_Vision_2026_Infrastructure_Baseline.m4a](./audio/01_Engineering_the_Vision_2026_Infrastructure_Baseline.m4a) &nbsp;|&nbsp; [YouTube (46:27)](https://www.youtube.com/watch?v=u286hij-Y48) (Primary) — Dynamic discussion of region-specific setups, Hub-and-Spoke networks, and security perimeters.
-- **Azure Terraform Blueprint (English):** [02_Vision_2026_Azure_Terraform_Blueprint.m4a](./audio/02_Vision_2026_Azure_Terraform_Blueprint.m4a) &nbsp;|&nbsp; [YouTube (53:35)](https://www.youtube.com/watch?v=bk3ndIYdaMA) — Detailed breakdown of variable files, DRY composition, and AKS compute.
+- **Infrastructure Baseline (English):** [01_Engineering_the_Vision_2026_Infrastructure_Baseline.m4a](./audio/01_Engineering_the_Vision_2026_Infrastructure_Baseline.m4a) &nbsp;|&nbsp; [YouTube (46:27)](https://www.youtube.com/watch?v=-xpgPfUjr-A) (Primary) — Dynamic discussion of region-specific setups, Hub-and-Spoke networks, and security perimeters.
+- **Azure Terraform Blueprint (English):** [02_Vision_2026_Azure_Terraform_Blueprint.m4a](./audio/02_Vision_2026_Azure_Terraform_Blueprint.m4a) &nbsp;|&nbsp; [YouTube (53:35)](https://www.youtube.com/watch?v=gPme_wes-PY) — Detailed breakdown of variable files, DRY composition, and AKS compute.
 - **Sovereign Infrastructure and Security (Español):** [03_Infraestructura_soberana_y_seguridad_sin_contrasenas_Spanish.m4a](./audio/03_Infraestructura_soberana_y_seguridad_sin_contrasenas_Spanish.m4a) &nbsp;|&nbsp; [YouTube (30:57)](https://www.youtube.com/watch?v=kQpkRmtZWgE) (Spanish Edition, Primary) — Localized discussion of zero-trust identity, Key Vault RBAC, and OIDC workloads.
 - **ClickOps and Passwordless IaC (Español):** [04_Azure_Terraform_2026_sin_contrasenas_ni_ClickOps_Spanish.m4a](./audio/04_Azure_Terraform_2026_sin_contrasenas_ni_ClickOps_Spanish.m4a) &nbsp;|&nbsp; [YouTube (21:01)](https://www.youtube.com/watch?v=NMSyPk3JgOQ) (Spanish Edition) — Discussion focused on eliminating portal manual changes and deploying exclusively via pipelines.
 
@@ -1286,7 +1286,7 @@ Official video walkthroughs, deep-dive podcasts, and architectural presentations
 > #Terraform #Azure #DevOps #IaC #AzureDevOps #CloudArchitecture #ZeroTrust #MLOps #Automation #PlatformEngineering
 
 **11. Podcast 01: Engineering the Vision 2026 Infrastructure Baseline**
-- 🔗 **Link**: [https://www.youtube.com/watch?v=u286hij-Y48](https://www.youtube.com/watch?v=u286hij-Y48)
+- 🔗 **Link**: [https://www.youtube.com/watch?v=-xpgPfUjr-A](https://www.youtube.com/watch?v=-xpgPfUjr-A)
 - ⏱️ **Duration**: 46:27
 - 📝 **Full Description**:
 > 🎧 Podcast: Engineering the Vision 2026 Infrastructure Baseline on Azure
@@ -1305,7 +1305,7 @@ Official video walkthroughs, deep-dive podcasts, and architectural presentations
 > #Terraform #Azure #DevOps #IaC #AzureDevOps #CloudArchitecture #ZeroTrust #MLOps #Automation #PlatformEngineering
 
 **12. Podcast 02: Vision 2026 Azure Terraform Blueprint**
-- 🔗 **Link**: [https://www.youtube.com/watch?v=bk3ndIYdaMA](https://www.youtube.com/watch?v=bk3ndIYdaMA)
+- 🔗 **Link**: [https://www.youtube.com/watch?v=gPme_wes-PY](https://www.youtube.com/watch?v=gPme_wes-PY)
 - ⏱️ **Duration**: 53:35
 - 📝 **Full Description**:
 > 🎧 Podcast: Engineering the 2026 Azure Terraform Blueprint – Sovereign Cloud Architecture
