@@ -701,8 +701,8 @@ These audio summaries provide deep-dive verbal discussions of the architecture, 
 
 - **Infrastructure Baseline (English):** [01_Engineering_the_Vision_2026_Infrastructure_Baseline.m4a](./audio/01_Engineering_the_Vision_2026_Infrastructure_Baseline.m4a) &nbsp;|&nbsp; [YouTube (46:27)](https://www.youtube.com/watch?v=-xpgPfUjr-A) (Primary) — Dynamic discussion of region-specific setups, Hub-and-Spoke networks, and security perimeters.
 - **Azure Terraform Blueprint (English):** [02_Vision_2026_Azure_Terraform_Blueprint.m4a](./audio/02_Vision_2026_Azure_Terraform_Blueprint.m4a) &nbsp;|&nbsp; [YouTube (53:35)](https://www.youtube.com/watch?v=gPme_wes-PY) — Detailed breakdown of variable files, DRY composition, and AKS compute.
-- **Sovereign Infrastructure and Security (Español):** [03_Infraestructura_soberana_y_seguridad_sin_contrasenas_Spanish.m4a](./audio/03_Infraestructura_soberana_y_seguridad_sin_contrasenas_Spanish.m4a) &nbsp;|&nbsp; [YouTube (30:57)](https://www.youtube.com/watch?v=kQpkRmtZWgE) (Spanish Edition, Primary) — Localized discussion of zero-trust identity, Key Vault RBAC, and OIDC workloads.
-- **ClickOps and Passwordless IaC (Español):** [04_Azure_Terraform_2026_sin_contrasenas_ni_ClickOps_Spanish.m4a](./audio/04_Azure_Terraform_2026_sin_contrasenas_ni_ClickOps_Spanish.m4a) &nbsp;|&nbsp; [YouTube (21:01)](https://www.youtube.com/watch?v=NMSyPk3JgOQ) (Spanish Edition) — Discussion focused on eliminating portal manual changes and deploying exclusively via pipelines.
+- **Sovereign Infrastructure and Security (Español):** [03_Infraestructura_soberana_y_seguridad_sin_contrasenas_Spanish.m4a](./audio/03_Infraestructura_soberana_y_seguridad_sin_contrasenas_Spanish.m4a) &nbsp;|&nbsp; [YouTube (30:57)](https://www.youtube.com/watch?v=qHasaUQdnto) (Spanish Edition, Primary) — Localized discussion of zero-trust identity, Key Vault RBAC, and OIDC workloads.
+- **ClickOps and Passwordless IaC (Español):** [04_Azure_Terraform_2026_sin_contrasenas_ni_ClickOps_Spanish.m4a](./audio/04_Azure_Terraform_2026_sin_contrasenas_ni_ClickOps_Spanish.m4a) &nbsp;|&nbsp; [YouTube (21:01)](https://www.youtube.com/watch?v=lhuAUrig8jI) (Spanish Edition) — Discussion focused on eliminating portal manual changes and deploying exclusively via pipelines.
 
 ### 2.7 YouTube Video Walkthroughs and Podcasts
 
@@ -946,7 +946,7 @@ Official video walkthroughs, deep-dive podcasts, and architectural presentations
 > #Terraform #Azure #DevOps #IaC #AzureDevOps #CloudArchitecture #ZeroTrust #MLOps #Automation #PlatformEngineering
 
 **13. Podcast: Infraestructura Soberana y Seguridad sin Contraseñas**
-- 🔗 **Link**: [https://www.youtube.com/watch?v=kQpkRmtZWgE](https://www.youtube.com/watch?v=kQpkRmtZWgE)
+- 🔗 **Link**: [https://www.youtube.com/watch?v=qHasaUQdnto](https://www.youtube.com/watch?v=qHasaUQdnto)
 - ⏱️ **Duration**: 30:57
 - 📝 **Full Description**:
 > 🎙️ Podcast: Terraform en Azure con Azure DevOps – Infraestructura Soberana y Seguridad sin Contraseñas
@@ -965,7 +965,7 @@ Official video walkthroughs, deep-dive podcasts, and architectural presentations
 > #Terraform #Azure #DevOps #IaC #AzureDevOps #CloudArchitecture #ZeroTrust #MLOps #Automation #PlatformEngineering
 
 **14. Podcast: Azure Terraform sin Contraseñas ni ClickOps**
-- 🔗 **Link**: [https://www.youtube.com/watch?v=NMSyPk3JgOQ](https://www.youtube.com/watch?v=NMSyPk3JgOQ)
+- 🔗 **Link**: [https://www.youtube.com/watch?v=lhuAUrig8jI](https://www.youtube.com/watch?v=lhuAUrig8jI)
 - ⏱️ **Duration**: 21:01
 - 📝 **Full Description**:
 > 🎙️ Podcast: Terraform en Azure con Azure DevOps – Cero ClickOps y Automatización Radical
