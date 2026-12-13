@@ -18,7 +18,7 @@ parameters:
     displayName: User Principal Name (upn)
     type: string
     default: 'cloud-admin@example.com'
-  - name: AETitle     # Should NOT CONTAIN special symbols such as <>\'&    ---> Due to automatic character escape feature of ConvertTo-Json in 09-assign-customSecurityAttributes.ps1
+  - name: AETitle     # Should NOT CONTAIN special symbols such as <>\'&    ---> Due to automatic character escape feature of ConvertTo-Json in 08-assign-customSecurityAttributes.ps1
     displayName: Center Name - AETitle Custom Security Attribute
     type: string
     default: 'enterprise'
@@ -49,7 +49,7 @@ variables:
   blobName: "blob_integration-service_${{ lower(parameters.AETitle) }}_${{ lower(parameters.environment) }}"
   storageAccountTags: "env=${{ lower(parameters.environment) }}"
   upnName: ${{ lower(parameters.upn) }}    # lower() -> change to lowercase (capital letters can arise errors when creating azure resources)
-  centerName: ${{ lower(parameters.AETitle) }}   # $centerName should NOT CONTAIN special symbols such as <>\'&    ---> Due to automatic character escape feature of ConvertTo-Json in 09-assign-customSecurityAttributes.ps1
+  centerName: ${{ lower(parameters.AETitle) }}   # $centerName should NOT CONTAIN special symbols such as <>\'&    ---> Due to automatic character escape feature of ConvertTo-Json in 08-assign-customSecurityAttributes.ps1
   environment: ${{ lower(parameters.environment) }}
   POM_FILE: "pom-azure-pipelines-dev.xml"
 

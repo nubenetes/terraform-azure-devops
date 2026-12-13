@@ -18,7 +18,7 @@ $centerName = $args[5]
 write-host $centerName
 
 ####################################################################################################################################################
-# Start of script Example: ./06-storageMessage-START.ps1 rg-app-core-client-anon northeurope stapp-coreclient-anon env=client-anon inaki cloud-admin@example.com enterprise
+# Start of script Example: ./06-storageMessage-START.ps1 rg-app-core-client-anon northeurope stappcoreclientanon env=client-anon inaki cloud-admin@example.com enterprise
 ####################################################################################################################################################
 ""
 ""

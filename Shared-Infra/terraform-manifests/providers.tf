@@ -33,7 +33,7 @@ terraform {
   # - however this flag has since been removed in Terraform 1.3. Microsoft Graph (and MSAL) are now enabled by default and Azure Active Directory Graph (and ADAL) can no longer be used.
   backend "azurerm" {
     #resource_group_name   = "rg-terraform-storage-dev"
-    #storage_account_name  = "sttfstateEnterprisedev"
+    #storage_account_name  = "sttfstateenterprisedev"
     #container_name        = "citfstatefilesdev"
     #key                   = "terraform-custom-.tfstate"
     #region                = "northeurope"

@@ -178,7 +178,7 @@ http_listener {
   http_listener {
     frontend_ip_configuration_name = var.frontend_ip_configuration_name
     frontend_port_name             = "port_4200"
-    host_names                     = ["client-example.${var.environment}enterprise.com", "client-examplecore.${var.environment}enterprise.com"]
+    host_names                     = ["client-example.${var.environment}enterprise.com", "appcore.${var.environment}enterprise.com"]
     name                           = "lhs-analysis-viewer-002"
     protocol                       = "Https"
     require_sni                    = true
@@ -196,7 +196,7 @@ http_listener {
   http_listener {
     frontend_ip_configuration_name = var.frontend_ip_configuration_name
     frontend_port_name             = "port_443"
-    host_names                     = ["client-example.${var.environment}enterprise.com", "client-examplecore.${var.environment}enterprise.com"]
+    host_names                     = ["client-example.${var.environment}enterprise.com", "appcore.${var.environment}enterprise.com"]
     name                           = "lhs-core-portal-002"
     protocol                       = "Https"
     require_sni                    = true
@@ -212,7 +212,7 @@ http_listener {
   http_listener {
     frontend_ip_configuration_name = var.frontend_ip_configuration_name
     frontend_port_name             = "port_80"
-    host_names                     = ["client-example.${var.environment}enterprise.com", "client-examplecore.${var.environment}enterprise.com"]
+    host_names                     = ["client-example.${var.environment}enterprise.com", "appcore.${var.environment}enterprise.com"]
     name                           = "lh-core-portal-002"
     protocol                       = "Http"
   }

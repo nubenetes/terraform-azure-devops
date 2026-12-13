@@ -77,6 +77,7 @@ locals {
   # List of Clients (AETitle)
   list_of_client_names                         = tolist([for e in var.client_names : e])
   # Azure Portal URLs
+  azure_portal_url_with_resource_group        = "https://portal.azure.com/#@enterprise.com/resource${azurerm_resource_group.appcore_rg.id}/overview "
   # MongoDB Atlas Portal URLs
   mongodb_portal_url_with_clusters_in_project  = "https://cloud.mongodb.com/v2/${mongodbatlas_project.project.id}#clusters "  # Leave a whitespace before the last quotation mark to make the generated URL clickable and valid
   # AKS RBAC:

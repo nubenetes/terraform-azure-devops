@@ -1,13 +1,13 @@
-# Gemini Instructions: Enterprise Cloud Infrastructure (v2.0)
+# Gemini Instructions: Enterprise Cloud Infrastructure (~2023 Baseline)
 
-This document provides project-specific guidance for Gemini CLI to ensure consistent architecture, naming conventions, & 2026-standard compliance.
+This document provides project-specific guidance for AI agents to preserve the authentic ~2023 architectural baseline, naming conventions, anonymization hygiene, and documentation standards in `nubenetes/terraform-azure-devops`.
 
 ## 🏛️ Core Mandates
 
-1.  **Zero-Trust Security**: Prioritize Managed Identities (MSI) & OIDC Workload Identity. Avoid long-lived secrets.
-2.  **IaC Sovereignty**: All infrastructure MUST be defined via Terraform. No manual changes via CLI or Portal.
+1.  **~2023 Baseline Architectural Fidelity (Immutable Architecture)**: Keep this repository strictly faithful to its original ~2023 stack (`Terraform ~> 1.5.2` / `~> 1.4.5`, `azurerm ~> 3.63.0` / `3.64.0` / `3.52.0`, `azuread ~> 2.39.0` / `2.37.0`, Service Principal pipeline auth, Key Vault Access Policies + Compound Identity, inline App Gateway WAF, and the original 8 domain directories). **NEVER** upgrade provider major versions or introduce `use_oidc = true`, CAF-2026 Management Groups, AVM, or standalone WAF Policies here — all 2026 modernization lives in the sibling repository `nubenetes/terraform-azure-devops-agentic`.
+2.  **IaC Sovereignty & Anonymization Hygiene**: Keep all credentials, PII, tenant/subscription UUIDs, and cluster hashes scrubbed or replaced with dummy placeholders (`00000000-...`, RFC 1918/5737 ranges, lowercase Azure-valid names `<= 24` chars for Key Vaults and Storage Accounts).
 3.  **Environment Isolation**: Maintain strict separation between Engineering (ENG) & Production (PRO).
-4.  **Documentation Fidelity**: New architectural components MUST include high-fidelity Mermaid diagrams & deep-dive technical analysis as seen in the core manuals: `docs/111-ARCHITECTURE_2026.md` (Strategy), `docs/211-TERRAFORM_MODULE_DESIGN_PATTERNS.md` (Engineering), `docs/212-TERRAFORM_VARIABLE_ARCHITECTURE_AND_DATA_STRATEGY.md` (IaC Engine), `docs/221-TERRAFORM_VISUALIZATIONS_AND_DEPENDENCY_GRAPHS.md` (Graphs), `docs/311-SHARED_INFRA_NETWORKING_HUB_SPOKE_BACKBONE.md` (Networking), `docs/313-APP_GATEWAY_DEEP_DIVE.md` (L7 Traffic), `docs/322-ENTRA_ID_IDENTITY_GOVERNANCE_AUTOMATION.md` (Identity), `docs/323-KEY_VAULT_TRUST_ARCHITECTURE.md` (Secrets), `docs/331-AKS_COMPUTE_HUB_AND_ML_ORCHESTRATION.md` (Compute), `docs/341-DATABASE_ARCHITECTURE_AND_PERSISTENCE_STRATEGY.md` (Data), `docs/342-STORAGE_GOVERNANCE_AND_LIFECYCLE.md` (Governance), `docs/411-AZURE_DEVOPS_PIPELINES_ORCHESTRATION.md` (CI/CD), `docs/412-AZURE_DEVOPS_PIPELINE_SECURITY_AND_GOVERNANCE.md` (Pipeline Security), `docs/421-OBSERVABILITY_AND_DAY2_OPERATIONS.md` (Ops), & `docs/911-TROUBLESHOOTING_AND_OPERATIONAL_RUNBOOKS.md` (SRE).
+4.  **Documentation Fidelity**: Architectural analysis and diagrams align with the manuals in `docs/`: `docs/111-ARCHITECTURE_2026.md` (Strategy), `docs/211-TERRAFORM_MODULE_DESIGN_PATTERNS.md` (Engineering), `docs/212-TERRAFORM_VARIABLE_ARCHITECTURE_AND_DATA_STRATEGY.md` (IaC Engine), `docs/221-TERRAFORM_VISUALIZATIONS_AND_DEPENDENCY_GRAPHS.md` (Graphs), `docs/311-SHARED_INFRA_NETWORKING_HUB_SPOKE_BACKBONE.md` (Networking), `docs/313-APP_GATEWAY_DEEP_DIVE.md` (L7 Traffic), `docs/322-ENTRA_ID_IDENTITY_GOVERNANCE_AUTOMATION.md` (Identity), `docs/323-KEY_VAULT_TRUST_ARCHITECTURE.md` (Secrets), `docs/331-AKS_COMPUTE_HUB_AND_ML_ORCHESTRATION.md` (Compute), `docs/341-DATABASE_ARCHITECTURE_AND_PERSISTENCE_STRATEGY.md` (Data), `docs/342-STORAGE_GOVERNANCE_AND_LIFECYCLE.md` (Governance), `docs/411-AZURE_DEVOPS_PIPELINES_ORCHESTRATION.md` (CI/CD), `docs/412-AZURE_DEVOPS_PIPELINE_SECURITY_AND_GOVERNANCE.md` (Pipeline Security), `docs/421-OBSERVABILITY_AND_DAY2_OPERATIONS.md` (Ops), & `docs/911-TROUBLESHOOTING_AND_OPERATIONAL_RUNBOOKS.md` (SRE).
 
 ## 🌿 Branching & Environment Mapping
 
@@ -19,13 +19,12 @@ This document provides project-specific guidance for Gemini CLI to ensure consis
 - **Naming Convention**: `[Prefix]-[Region]-[Env]` (e.g., `rg-dnedev`, `rg-nepro`).
 - **Region Codes**: `ne` (North Europe), `cus` (Central US).
 
-## 🛠️ Terraform Standards (2026)
+## 🛠️ Terraform Standards (~2023 Baseline Invariants)
 
-- **Identity**: Use `use_oidc = true` in providers to support secretless auth.
-- **Access Control**: Prefer **Azure RBAC** over Access Policies for new Key Vaults & Storage Accounts.
-- **Trust Pattern**: Implement **Compound Identity (App-plus-User)** for multi-tenant secret access via `application_id` + `object_id` in access policies.
-- **Storage**: Enforce `enable_https_traffic_only = true` & `public_network_access_enabled = true` (unless VNet-integrated).
-- **Data Protection**: Ensure all File Shares are registered in a `azurerm_recovery_services_vault` with a valid `azurerm_backup_policy_file_share`.
+- **Pinned Versions**: Keep `required_version` (`~> 1.5.2` / `~> 1.4.5`), `azurerm` (`~> 3.52.0`–`3.64.0`), `azuread` (`~> 2.37.0`–`2.39.0`), and `.terraform.lock.hcl` untouched. Do NOT migrate `.tf` code to `azurerm v4` or `use_oidc = true` in this repo (see `nubenetes/terraform-azure-devops-agentic` for the 2026 modernization).
+- **Access Control & Trust Pattern**: Preserve original **Compound Identity (App-plus-User)** via `application_id` + `object_id` in `azurerm_key_vault_access_policy` and existing RBAC role assignments.
+- **Resource Naming Constraints**: Always keep Key Vault names `<= 24` chars and Storage Account / ACR names lowercase alphanumeric (`[a-z0-9]`) so anonymization edits never break `terraform validate` or `terraform init`.
+- **Storage & Backup**: Preserve `enable_https_traffic_only = true`, existing VNet/public rules, and Recovery Services Vault File Share backup policies as originally authored.
 
 ## 🔄 Deployment Sequence
 

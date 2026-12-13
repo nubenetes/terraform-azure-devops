@@ -122,6 +122,10 @@
 
 This repository is a definitive technical blueprint for orchestrating a production-ready, multi-tenant ecosystem on **Microsoft Azure**. It showcases the synergy between **Managed PaaS (App Services)**, **High-Performance Compute (AKS)**, and **Hybrid Connectivity**, underpinned by a strict **Zero-Trust Security model**.
 
+> [!IMPORTANT]
+> **Dual-Repository Lineage (~2023 Baseline vs. 2026 Agentic Evolution):** This repository (`nubenetes/terraform-azure-devops`) intentionally preserves the **authentic, anonymized ~2023 enterprise Terraform codebase** (`Terraform ~> 1.5.2`, `azurerm ~> 3.63.0`, `azuread ~> 2.39.0`, Service Principal pipeline authentication, Key Vault Access Policies with Compound Identity, and inline Application Gateway WAF), alongside architectural analysis and multimedia walk-throughs.
+> For the **modernized 2026 executable evolution** (`Terraform ~> 1.15.0`, `azurerm ~> 4.67.0`, `azuread ~> 3.8.0`, secretless OIDC Workload Identity Federation, Microsoft CAF Dec-2026 Management Group & Policy hierarchy without AVM, 5-Pillar Azure WAF Dec-2026 with standalone WAF Policy `DRS 2.1`, native `terraform test` suites, and 5 Master Azure DevOps Lifecycle Pipelines), see the sibling repository: **[nubenetes/terraform-azure-devops-agentic](https://github.com/nubenetes/terraform-azure-devops-agentic)**.
+
 ### Vision 2026 Architectural Infographic Gallery
 
 To facilitate the assimilation of the complex Vision 2026 architecture, we have organized our high-fidelity infographics into four strategic categories. You can explore them individually or use the **Master Gallery** to view the entire collection at once.
@@ -2923,6 +2927,9 @@ sequenceDiagram
 ### 13.2 Workload Identity Federation (OIDC) Evidence
 The platform enforces `use_oidc = true` across all core providers to ensure that build agents are always secretless.
 
+> [!NOTE]
+> The `use_oidc = true` configuration below illustrates the target Vision 2026 pattern implemented in **[nubenetes/terraform-azure-devops-agentic](https://github.com/nubenetes/terraform-azure-devops-agentic)**. The `.tf` manifests and YAML pipelines in this baseline repository (`nubenetes/terraform-azure-devops`) preserve the original ~2023 Service Principal configuration for historical fidelity.
+
 - **Trust Subject Pattern**: `sc://{organization}/{project}/{service_connection}`.
 - **Terraform Provider Configuration**:
   ```hcl
@@ -2964,6 +2971,7 @@ This library provides a curated list of authoritative resources that form the te
 *   **[Terraform Stacks (Vision 2026)](https://developer.hashicorp.com/terraform/cloud-docs/stacks)**: The future of native HCL orchestration.
 *   **[Azure Verified Modules (AVM)](https://azure.github.io/Azure-Verified-Modules/)**: Industry-standard library for Azure resources.
 *   **[Terraform Best Practices](https://www.terraform-best-practices.com/)**: Community-driven guide for scalable IaC.
+*   **[nubenetes/terraform-azure-devops-agentic](https://github.com/nubenetes/terraform-azure-devops-agentic)**: Modernized 2026 agentic edition (`Terraform ~> 1.15.0`, `azurerm ~> 4.67.0`, secretless OIDC, Microsoft CAF Dec-2026 without AVM, and 5-Pillar Azure WAF Dec-2026).
 
 ### 16.3 Security and Zero-Trust Identity
 *   **[Microsoft Zero Trust Model](https://www.microsoft.com/en-us/security/business/zero-trust)**: Principles of verify explicitly, least privilege, and assume breach.

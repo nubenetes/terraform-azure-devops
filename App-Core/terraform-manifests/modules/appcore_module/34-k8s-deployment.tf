@@ -69,6 +69,6 @@
 # kubectl exec --stdin --tty terraform-example-client-anon -- /bin/bash
 #
 # root@terraform-example-client-anon:/# mount | grep mnt
-//stappcoreclient-anon.file.core.windows.net/fs-appcore-client-anon-client-anon on /mnt type cifs 
-# (rw,relatime,vers=3.1.1,cache=strict,username=stappcoreclient-anon,uid=0,noforceuid,gid=0,noforcegid,addr=127.0.0.1,file_mode=0777,
+//stappcoreclientanon.file.core.windows.net/fs-appcore-client-anon on /mnt type cifs 
+# (rw,relatime,vers=3.1.1,cache=strict,username=stappcoreclientanon,uid=0,noforceuid,gid=0,noforcegid,addr=127.0.0.1,file_mode=0777,
 # dir_mode=0777,soft,persistenthandles,nounix,serverino,mapposix,mfsymlinks,rsize=1048576,wsize=1048576,bsize=1048576,echo_interval=60,actimeo=30)

@@ -210,7 +210,7 @@ Day Two is all about what comes NEXT.
 14. Azure DevOps Pipeline Library:
     - [Secure files](https://dev.azure.com/EnterpriseDev/Shared-Infra/_library?itemType=SecureFiles):
         - Generated SSH Public Key uploaded to [Azure DevOps Pipeline -> Library -> Secure Files](https://dev.azure.com/EnterpriseDev/Shared-Infra/_library?itemType=SecureFiles)
-15. Manually grant **'Key Vault Reader'** RBAC permissions on **[kv-wildcards-enterprise-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-enterprise-com/users)** to the following service principals ~~(we don't want to automate the assignment of these permissions since kv-wildcards-enterprise-com belongs to a different Azure Subscription)~~:
+15. Manually grant **'Key Vault Reader'** RBAC permissions on **[kv-wildcards-ent-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-ent-com/users)** to the following service principals ~~(we don't want to automate the assignment of these permissions since kv-wildcards-ent-com belongs to a different Azure Subscription)~~:
     1. sp-day2ops-enterprise-devops
     2. sp-day2ops-enterprise-dev
     3. sp-day2ops-enterprise-pro
@@ -219,7 +219,7 @@ Day Two is all about what comes NEXT.
     6. ~~webapprouting-aks-cuseng~~
     7. ~~webapprouting-aks-neapps~~
     8. ~~webapprouting-aks-cusapps~~
-16. Manually grant **'Key Vault Secrets User'** RBAC permissions on **[kv-wildcards-enterprise-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-enterprise-com/users)** to the following service principals:
+16. Manually grant **'Key Vault Secrets User'** RBAC permissions on **[kv-wildcards-ent-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-ent-com/users)** to the following service principals:
     1. sp-day2ops-enterprise-devops
     2. sp-day2ops-enterprise-dev
     3. sp-day2ops-enterprise-pro

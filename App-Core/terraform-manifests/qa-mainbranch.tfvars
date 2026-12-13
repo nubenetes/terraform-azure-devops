@@ -21,7 +21,7 @@ client_names_unitedstates         = ["center2"]
 
 # Docker
 docker_registry                               = "https://Enterprisedevtestcr.azurecr.io"
-docker_registry_username                      = "EnterpriseDevTestCR"
+docker_registry_username                      = "enterprisedevtestcr"
 
 app_docker_image_appcore_front_spa             = "Enterprisedevtestcr.azurecr.io/engine"
 app_docker_image_tag_appcore_front_spa         = "uat" # 'qa' tag is not available

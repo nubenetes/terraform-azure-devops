@@ -19,9 +19,9 @@ terraform {
     kubectl = {
       source  = "gavinbunney/kubectl"
     }
-    ansible = {
-      source  = "ansible/ansible"
-    }
+    # ansible = {
+    #   source  = "ansible/ansible"
+    # }
     kubernetes = {
       source  = "hashicorp/kubernetes"
     }

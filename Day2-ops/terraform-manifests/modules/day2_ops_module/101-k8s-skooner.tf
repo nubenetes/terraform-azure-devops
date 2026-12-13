@@ -92,11 +92,11 @@ depends_on = [
 }
 
 # az keyvault certificate show --vault-name kv-azuredevops-library2 -n skooner-deng --query "id" --output tsv
-# az keyvault secret show --vault-name kv-wildcards-Enterprise-com -n cert-wildcard-deng-Enterprise-com00000000-0000-0000-0000-000000000000 --query "id" --output tsv
-# az keyvault certificate show --vault-name kv-wildcards-Enterprise-com -n skooner-deng --query "id" --output tsv
-# az keyvault certificate show --vault-name kv-wildcards-Enterprise-com -n cert-wildcard-Enterprise-deng --query "id" --output tsv
+# az keyvault secret show --vault-name kv-wildcards-ent-com -n cert-wildcard-deng-Enterprise-com00000000-0000-0000-0000-000000000000 --query "id" --output tsv
+# az keyvault certificate show --vault-name kv-wildcards-ent-com -n skooner-deng --query "id" --output tsv
+# az keyvault certificate show --vault-name kv-wildcards-ent-com -n cert-wildcard-Enterprise-deng --query "id" --output tsv
 
-# Manually grant 'Key Vault Reader" RBAC permissions on 'kv-wildcards-Enterprise-com' to 'webapprouting-aks-dneeng' service principal
+# Manually grant 'Key Vault Reader" RBAC permissions on 'kv-wildcards-ent-com' to 'webapprouting-aks-dneeng' service principal
 
 ##########################################################################
 # https://learn.microsoft.com/en-us/azure/aks/web-app-routing
@@ -124,8 +124,8 @@ metadata:
   namespace: skooner
   annotations:
     #kubernetes.azure.com/tls-cert-keyvault-uri: "https://kv-azuredevops-library2.vault.azure.net/certificates/skooner-deng/00000000000000000000000000000000"
-    #kubernetes.azure.com/tls-cert-keyvault-uri: "https://kv-wildcards-Enterprise-com.vault.azure.net/certificates/cert-wildcard-Enterprise-${local.dns_child_zone}/${data.azurerm_key_vault_certificate.wildcards_Enterprise_com.version}"
-    kubernetes.azure.com/tls-secret-keyvault-uri: "https://kv-wildcards-Enterprise-com.vault.azure.net/secrets/${local.secret_name_in_akv_with_wildcard_cert}/${data.azurerm_key_vault_secret.wildcards_Enterprise_com["${local.secret_name_in_akv_with_wildcard_cert}"].version}"
+    #kubernetes.azure.com/tls-cert-keyvault-uri: "https://kv-wildcards-ent-com.vault.azure.net/certificates/cert-wildcard-Enterprise-${local.dns_child_zone}/${data.azurerm_key_vault_certificate.wildcards_Enterprise_com.version}"
+    kubernetes.azure.com/tls-secret-keyvault-uri: "https://kv-wildcards-ent-com.vault.azure.net/secrets/${local.secret_name_in_akv_with_wildcard_cert}/${data.azurerm_key_vault_secret.wildcards_Enterprise_com["${local.secret_name_in_akv_with_wildcard_cert}"].version}"
     #kubernetes.azure.com/tls-secret-name:
 spec:
   ingressClassName: webapprouting.kubernetes.azure.com

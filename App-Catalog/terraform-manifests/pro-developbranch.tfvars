@@ -18,11 +18,11 @@ deploy_Europe         = true
 deploy_United_States  = false
 
 # Enterprise Monitor Client (Prometheus exporter):
-prometheus_exporter_docker_image            = "Enterprisecatalogcr.azurecr.io/monitor-client"
+prometheus_exporter_docker_image            = "enterprisecatalogcr.azurecr.io/monitor-client"
 prometheus_exporter_docker_image_tag        = "1.0.1"
 
 # Enterprise appanalysis aka omni-catalog:
-app_docker_image                            = "Enterprisecatalogcr.azurecr.io/omni" # OMNI aka appanalysis or OMNI-Catalog
+app_docker_image                            = "enterprisecatalogcr.azurecr.io/omni" # OMNI aka appanalysis or OMNI-Catalog
 app_docker_image_tag                        = "3.0.2"
 
 # AKS Computation:

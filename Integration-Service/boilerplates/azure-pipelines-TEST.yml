@@ -67,13 +67,13 @@ stages:
     cancelTimeoutInMinutes: 0 # how much time to give 'run always even if cancelled tasks' before stopping them
     steps:
         - task: AzureCLI@2
-          displayName: 'run scripts/04-getkeysFromVault.ps1'
+          displayName: 'run scripts/04-getKeysFromVault.ps1'
           name: ProduceVarStorageAccount
           inputs:
             azureSubscription: $(serviceConnection)
             scriptType: 'ps'
             scriptLocation: 'scriptPath'
-            scriptPath: 'scripts/04-getkeysFromVault.ps1'
+            scriptPath: 'scripts/04-getKeysFromVault.ps1'
             arguments: '$(centerName) $(environment)'
         - task: AzureCLI@2
           displayName: 'run scripts/06-storageMessage-START.ps1'
@@ -310,12 +310,12 @@ stages:
         contents: '*.exe'
         targetFolder: '$(Build.ArtifactStagingDirectory)'
     - task: AzureCLI@2
-      displayName: 'run scripts/09-createStorageContainer-uploadapplinkOnPremInstaller-createURL.ps1'
+      displayName: 'run scripts/09-createStorageContainer-upload-integration-service-OnPremInstaller-createURL.ps1'
       inputs:
          azureSubscription: $(serviceConnection)
          scriptType: 'ps'
          scriptLocation: 'scriptPath'
-         scriptPath: 'scripts/09-createStorageContainer-uploadapplinkOnPremInstaller-createURL.ps1'
+         scriptPath: 'scripts/09-createStorageContainer-upload-integration-service-OnPremInstaller-createURL.ps1'
          arguments: '$(resourceGroup) $(rgLocation) $(storageAccount) $(storageContainerName) $(blobName) $(storageAccountTags) $(spName) $(Build.ArtifactStagingDirectory) $(appRegisterTimestamp)'
       name: ProduceVarBlobFileDownloadUrlOutput
 - stage: EndMessage_with_URL

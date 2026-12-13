@@ -127,6 +127,11 @@ variable "dns_child_zone_pro" {
   type        = string
   default     = "apps" 
 }
+variable "dns_child_zone" {
+  description = "DNS Child Zone override passed by legacy environment .tfvars files"
+  type        = string
+  default     = ""
+}
 variable "dns_prefix" {
   description = "A prefix for any dns based resources"
   type        = string

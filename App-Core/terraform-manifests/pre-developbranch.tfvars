@@ -16,23 +16,23 @@ deploy_United_States  = false
 ################################
 
 # Docker
-app_docker_image_appcore_front_spa             = "Enterprisecorecr.azurecr.io/engine"
+app_docker_image_appcore_front_spa             = "enterprisecorecr.azurecr.io/engine"
 app_docker_image_tag_appcore_front_spa         = "1.23.1"
 
-app_docker_image_appcore_back_api              = "Enterprisecorecr.azurecr.io/engine_backend"
+app_docker_image_appcore_back_api              = "enterprisecorecr.azurecr.io/engine_backend"
 app_docker_image_tag_appcore_back_api          = "1.23.1"
 
-app_docker_image_applink_cloud_api             = "Enterprisecorecr.azurecr.io/applink_cloud"
+app_docker_image_applink_cloud_api             = "enterprisecorecr.azurecr.io/applink_cloud"
 app_docker_image_tag_applink_cloud_api         = "1.2.10_prod"
 
-app_docker_image_pdf_renderer                 = "Enterprisecorecr.azurecr.io/pdf_renderer"
+app_docker_image_pdf_renderer                 = "enterprisecorecr.azurecr.io/pdf_renderer"
 app_docker_image_tag_pdf_renderer             = "1.1.0"
 
-app_docker_image_analysis_viewer_frontend     = "Enterprisecorecr.azurecr.io/pipeline_viewer"
+app_docker_image_analysis_viewer_frontend     = "enterprisecorecr.azurecr.io/pipeline_viewer"
 app_docker_image_tag_analysis_viewer_frontend = "1.7.5"
 
 # App Service - Analysis viewer backend (client):
-app_docker_image_analysis_viewer_backend      = "Enterprisecorecr.azurecr.io/pipeline_viewer_backend"
+app_docker_image_analysis_viewer_backend      = "enterprisecorecr.azurecr.io/pipeline_viewer_backend"
 app_docker_image_tag_analysis_viewer_backend  = "1.7.6"
 
 ################################

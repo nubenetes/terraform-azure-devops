@@ -4,6 +4,11 @@
 # https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/active-directory-how-subscriptions-associated-directory
 #################################
 
+variable "azure_subscription" {
+  description = "Optional single-region Azure subscription ID passed by pre-mainbranch.tfvars"
+  type        = string
+  default     = "00000000-0000-0000-0000-000000000002" # Enterprise DevTest Subscription
+}
 variable "azure_subscription_unitedstates" {
   description = "The azure subscription ID with Terraform apply"
   type        = string
@@ -442,12 +447,12 @@ variable "mongodb_atlas_cidr_block" {
 variable "docker_registry" {
   description = "Docker Registry Server URL"
   type        = string
-  default     = "https://enterpriseappanalysiscr.azurecr.io" # "EnterpriseAppAnalysisCR"
+  default     = "https://enterpriseappanalysiscr.azurecr.io" # "enterpriseappanalysiscr"
 }
 variable "docker_registry_username" {
   description = "Docker Registry Username"
   type        = string
-  default     = "EnterpriseAppAnalysisCR"
+  default     = "enterpriseappanalysiscr"
   sensitive   = true
 }
 

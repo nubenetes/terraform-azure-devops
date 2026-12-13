@@ -110,7 +110,7 @@ resource "azurerm_storage_blob" "appcore_front_angular_settings" {
 # Storage Queue for each test user on Enterprise center
 ########################################################
 # resource "azurerm_storage_queue" "testuser1" {
-#   name                 = testuser1-Enterprise # testuser1-appcore-client-anon-client-anon
+#   name                 = testuser1-Enterprise # testuser1-appcore-client-anon
 #   resource_group_name  = azurerm_resource_group.appcore_rg.name
 #   storage_account_name = azurerm_storage_account.appcore.name
 # }
