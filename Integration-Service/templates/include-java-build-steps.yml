@@ -30,11 +30,11 @@ steps:
     [xml]$pomXml = Get-Content $filePath
     $projectVersion = $pomXml.project.version
     Write-Host "Current Project Version (integration-service release) grabbed from POM file: $projectVersion"
-    Write-Host "Setup gobal variable needed by the next task: integration-serviceRelease"
-    Write-Host "##vso[task.setvariable variable=integration-serviceRelease]$projectVersion"
-    Write-Host "setup output variable needed by the next stage: integration-serviceReleaseOutput"
-    Write-Host "##vso[task.setvariable variable=integration-serviceReleaseOutput;isOutput=true]$projectVersion"
-  name: ProduceVarintegration-serviceRelease
+    Write-Host "Setup gobal variable needed by the next task: integrationServiceRelease"
+    Write-Host "##vso[task.setvariable variable=integrationServiceRelease]$projectVersion"
+    Write-Host "setup output variable needed by the next stage: integrationServiceReleaseOutput"
+    Write-Host "##vso[task.setvariable variable=integrationServiceReleaseOutput;isOutput=true]$projectVersion"
+  name: ProduceVarIntegrationServiceRelease
 # Download Apache Maven Binary
 - task: UniversalPackages@0
   displayName: 'Download Maven from internal repo'
@@ -138,7 +138,7 @@ steps:
     Contents: '**/target/*.?(jar|exe)'
     TargetFolder: $(Build.ArtifactStagingDirectory)
 - task: PublishPipelineArtifact@1
-  displayName: 'Publish integration-service-onpremise-$(integration-serviceRelease).jar & integration-service-onpremise-$(integration-serviceRelease).exe Artifacts in drop folder'
+  displayName: 'Publish integration-service-onpremise-$(integrationServiceRelease).jar & integration-service-onpremise-$(integrationServiceRelease).exe Artifacts in drop folder'
   inputs:
     targetPath: $(Build.ArtifactStagingDirectory)/target/
     artifactName: 'drop'

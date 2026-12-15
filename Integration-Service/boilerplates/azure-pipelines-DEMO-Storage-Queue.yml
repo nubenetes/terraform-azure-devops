@@ -22,11 +22,11 @@ variables:
   serviceConnection: 'svccon-integration-service-dev'
   resourceGroup: 'rg-integration-onpremise-dev'
   rgLocation: 'northeurope'
-  storageAccount: 'st-integration-dev'
+  storageAccount: 'stintegrationdev'
   storageAccountTags: "env=${{ parameters.environment }}"
   upnName: ${{ parameters.UPN }}
   centerName: ${{ parameters.AETitle }}
-  BlobFileDownloadUrl: 'https://st-integration-dev.blob.core.windows.net/sgcontainerintegration-servicedev1/integration-serviceinstaller?se=2022-05-12T15%3A53Z&sp=rl&sv=2021-04-10&sr=c&sig=REDACTED_SAS_SIGNATURE'
+  BlobFileDownloadUrl: 'https://stintegrationdev.blob.core.windows.net/sgcontainerintegration-servicedev1/integration-serviceinstaller?se=2022-05-12T15%3A53Z&sp=rl&sv=2021-04-10&sr=c&sig=REDACTED_SAS_SIGNATURE'
 
 stages:
 - stage: destroyRG

@@ -7,7 +7,7 @@ $spName= $appName
 $tenant= '00000000-0000-0000-0000-000000000000'
 $resourceGroup= 'rg-integration-onpremise-dev'
 $rgLocation= 'northeurope'
-$storageAccount= 'st-integration-dev'
+$storageAccount= 'stintegrationdev'
 $storageContainerName= 'sgcontainerintegration-servicedev1'
 $blobName= 'blob1'
 $storageAccountTags= 'env=dev'

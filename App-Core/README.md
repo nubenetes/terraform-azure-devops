@@ -460,7 +460,7 @@ Configuration files of this repo's pipelines:
         - [configuration/variable-group-with-secrets.yml](configuration/variable-group-with-secrets.yml)
     - **Terraform State files**, setup in [configuration/shared-azure-devops-pipeline-vars.yml](configuration/shared-azure-devops-pipeline-vars.yml)
 - This Azure Resource Group [CertificatesResourceGroup](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/overview) contains:
-    - Azure Key Vault with enterprise.com wildcard certificates: [kv-wildcards-enterprise-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-enterprise-com/overview)
+    - Azure Key Vault with enterprise.com wildcard certificates: [kv-wildcards-ent-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-ent-com/overview)
 
 ## Azure Storage Account Settings and Azure Blob Settings with Terraform State Files
 
@@ -737,7 +737,7 @@ Take into account a new entry within the same DNS Zone should not have conflicts
         - **"Key Vault Certificates Officer"**:
             - **sp-app-core-enterprise-pro** - Condition: None
             - Description: Azure DevOps EnterpriseDev / App-Core / Settings / Service connections: svccon-app-core-pro
-11. [kv-wildcards-enterprise-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-enterprise-com/overview) within [Enterprise Infrastructure Subscription](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/overview) (Key Vault Scope):
+11. [kv-wildcards-ent-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-ent-com/overview) within [Enterprise Infrastructure Subscription](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/overview) (Key Vault Scope):
     - Access Control (IAM) -> Role Assignments:
         - **"Key Vault Administrator"**:
             - AAD Group: [**"Subscription_Admins_Enterprise_DevOps"**](https://portal.azure.com/#view/Microsoft_AAD_IAM/GroupDetailsMenuBlade/~/Overview/groupId/00000000-0000-0000-0000-000000000000)
@@ -796,13 +796,13 @@ Take into account a new entry within the same DNS Zone should not have conflicts
         - Secrets in [kv-azuredevops-library2](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-azuredevops-pro/providers/Microsoft.KeyVault/vaults/kv-azuredevops-library2/overview)
             - Access Policies: Azure role-based access control: **enabled**
             - Access Control (IAM): Nothing to do here since these permissions are inherited from the Subscription Scope.
-        - SSL wildcard certs in [kv-wildcards-enterprise-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-enterprise-com/overview)
+        - SSL wildcard certs in [kv-wildcards-ent-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-ent-com/overview)
 
     | [Secret Name in Azure KeyVault](https://enterprise.atlassian.net/wiki/spaces/DEV/pages/00000000) (indicative)              | Git Branch     | Env (indicative)                                                         | Type        | MongoDB Org   | Azure Key Vault         | Imported in Azure DevOps Library? | Variable in [**terraform-apply.yml**](templates/terraform-apply.yml) & 02-variables.tf | Variable in 18-app-service-back-api.tf | Variable in 21-app-gateway.tf                  | Variable in 22-key-vault-app-gateway.tf                            |
     |--------------------------------------------------------------------------------------------------------------------------------------------------|----------------|--------------------------------------------------------------------------|-------------|---------------|-------------------------|:---------------------------------:|----------------------------------------------------------------------------------------|:--------------------------------------:|------------------------------------------------|--------------------------------------------------------------------|
-    | cert-wildcard-eng-enterprise-com00000000-0000-0000-0000-000000000000 (use this one!)<br><br>cert-wildcard-enterprise-eng (exported cert)                 | main           | Dev, QA, UAT, Pre                                                        | Certificate | -             | kv-wildcards-enterprise-com |                Yes                | secret_appGatewayListenerSecure                                                        |                                        | app-core_agw.ssl_certificate.key_vault_secret_id | azurerm_key_vault_certificate.enterprise_wildcard.certificate.contents |
-    | cert-wildcard-apps-enterprise-com00000000-0000-0000-0000-000000000000 (use this one!)<br><br>cert-wildcard-enterprise-apps (exported cert)               | main           | Pro, Dem, Res                                                            | Certificate | -             | kv-wildcards-enterprise-com |                Yes                | secret_appGatewayListenerSecure                                                        |                                        | app-core_agw.ssl_certificate.key_vault_secret_id | azurerm_key_vault_certificate.enterprise_wildcard.certificate.contents |
-    | cert-wildcard-deng-enterprise-com00000000-0000-0000-0000-000000000000 (use this one!)<br><br>cert-wildcard-enterprise-deng (exported cert)               | develop        | Dev, QA, UAT, Pre                                                        | Certificate | -             | kv-wildcards-enterprise-com |                Yes                | secret_appGatewayListenerSecure                                                        |                                        | app-core_agw.ssl_certificate.key_vault_secret_id | azurerm_key_vault_certificate.enterprise_wildcard.certificate.contents |
+    | cert-wildcard-eng-enterprise-com00000000-0000-0000-0000-000000000000 (use this one!)<br><br>cert-wildcard-enterprise-eng (exported cert)                 | main           | Dev, QA, UAT, Pre                                                        | Certificate | -             | kv-wildcards-ent-com |                Yes                | secret_appGatewayListenerSecure                                                        |                                        | app-core_agw.ssl_certificate.key_vault_secret_id | azurerm_key_vault_certificate.enterprise_wildcard.certificate.contents |
+    | cert-wildcard-apps-enterprise-com00000000-0000-0000-0000-000000000000 (use this one!)<br><br>cert-wildcard-enterprise-apps (exported cert)               | main           | Pro, Dem, Res                                                            | Certificate | -             | kv-wildcards-ent-com |                Yes                | secret_appGatewayListenerSecure                                                        |                                        | app-core_agw.ssl_certificate.key_vault_secret_id | azurerm_key_vault_certificate.enterprise_wildcard.certificate.contents |
+    | cert-wildcard-deng-enterprise-com00000000-0000-0000-0000-000000000000 (use this one!)<br><br>cert-wildcard-enterprise-deng (exported cert)               | develop        | Dev, QA, UAT, Pre                                                        | Certificate | -             | kv-wildcards-ent-com |                Yes                | secret_appGatewayListenerSecure                                                        |                                        | app-core_agw.ssl_certificate.key_vault_secret_id | azurerm_key_vault_certificate.enterprise_wildcard.certificate.contents |
     | docker-registry-password-app-coredev                                                                                                               | main & develop | Dev, QA, UAT                                                             | Secret      | -             | kv-azuredevops-library2 |                Yes                | secret_docker_registry_server_password                                                 |    DOCKER_REGISTRY_SERVER_PASSWORD     |                                                |                                                                    |
     | docker-registry-password-app-corepro                                                                                                               | main & develop | Dev                                                                      | Secret      | -             | kv-azuredevops-library2 |                Yes                | secret_docker_registry_server_password                                                 |    DOCKER_REGISTRY_SERVER_PASSWORD     |                                                |                                                                    |
     | app-core-backend-integration-download-key                                                                                                               | main & develop | Dem, Dev, QA, UAT, Pre, Pro, Res                                         | Secret      | -             | kv-azuredevops-library2 |                Yes                | secret_integration_azure_devops_endpoint_pat                                                |           Integration-Auth_DOWNLOAD_KEY            |                                                |                                                                    |
@@ -879,7 +879,7 @@ Take into account a new entry within the same DNS Zone should not have conflicts
             - Description: Key Vault with '*.enterprise' and '*.eng.enterprise.com' signed wildcard certificates.
             - Link secrets from an Azure key vault as variables: **enabled**
             - Azure Subscription (Azure DevOps Service Connection): **[svccon-wildcard-certificates](https://dev.azure.com/EnterpriseDev/GitOps/_settings/adminservices)**
-            - Key vault name **[kv-wildcards-enterprise-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-enterprise-com/overview)**.
+            - Key vault name **[kv-wildcards-ent-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-ent-com/overview)**.
             - Manual task: Make sure the mentioned key vault is setup with **"Azure role-based access control"** instead of the default "Vault access policy".
             - Manual task: Choose secrets to be included from the azure key vault into this variable group. These variables are pulled by the pipeline.
             - Link secrets from an Azure key vault as variables: **enabled**
@@ -890,7 +890,7 @@ Take into account a new entry within the same DNS Zone should not have conflicts
 
             [![Azure DevOps Pipeline Library Wildcard Certificates](docs/images/azure-devops-library-wildcard-certificates.png)](https://enterprise.atlassian.net/wiki/spaces/DEV/pages/00000000)
             </details>
-18. **App Gateway Certificate** to be imported 1st into [kv-wildcards-enterprise-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-enterprise-com/overview) and secondly into [Wildcard-Certifificates](https://dev.azure.com/EnterpriseDev/GitOps/_library?itemType=VariableGroups). Check the following section.
+18. **App Gateway Certificate** to be imported 1st into [kv-wildcards-ent-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-ent-com/overview) and secondly into [Wildcard-Certifificates](https://dev.azure.com/EnterpriseDev/GitOps/_library?itemType=VariableGroups). Check the following section.
 19. **App Gateway Certificate** to be imported 1st into [kv-azuredevops-library2](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-azuredevops-pro/providers/Microsoft.KeyVault/vaults/kv-azuredevops-library2/overview) and secondly into [DevOps-app-core](https://dev.azure.com/EnterpriseDev/GitOps/_library?itemType=VariableGroups). Check the following section.
 20. **Azure AD integration with MongoDB Cloud (currently not implemented)**:
     - Azure AD -> Enterprise Applications -> MongoDB Cloud
@@ -1023,7 +1023,7 @@ The following procedure exports an App Service Certificate as PFX file. It also 
     [![Add intermediate certificates with Windows OS - 4](docs/images/add-chain-certs-4.png)](https://azure.github.io/AppService/2017/02/24/Creating-a-local-PFX-copy-of-App-Service-Certificate.html)
     </details>
 
-4. Import the generated and signed certificate into [kv-wildcards-enterprise-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-enterprise-com/overview) and [Azure DevOps Pipeline Library - Variable Group - Wildcard-Certifificates](https://dev.azure.com/EnterpriseDev/GitOps/_library?itemType=VariableGroups):
+4. Import the generated and signed certificate into [kv-wildcards-ent-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-ent-com/overview) and [Azure DevOps Pipeline Library - Variable Group - Wildcard-Certifificates](https://dev.azure.com/EnterpriseDev/GitOps/_library?itemType=VariableGroups):
 
     <details>
         <summary>9/9) Outcome: https://ssllabs.com/ssltest Certificate chain complete. Click to expand!</summary>
@@ -1394,8 +1394,8 @@ Search for the following strings on "Terraform Output" log:
 
 Examples:
 
-- https://client-anon-appcclient-anon.deng.enterprise.com/login
-- https://client2-appcclient-anon.deng.enterprise.com/login
+- https://client-anon-appcore.deng.enterprise.com/login
+- https://client2-appcore.deng.enterprise.com/login
 - cloud-admin@example.com
 - cloud-admin@example.com
 - cloud-admin@example.com
@@ -1412,7 +1412,7 @@ Examples:
         - ```dig ns enterprise.com```
         - ```dig ns dev.enterprise.com```
 - dig trace:
-    - ```dig +trace client-anon-appcclient-anon.dev.enterprise.com```
+    - ```dig +trace client-anon-appcore.dev.enterprise.com```
     - ```dig +trace demo-appcnedev.dev.enterprise.com```
 - etc
 
@@ -1427,7 +1427,7 @@ Examples:
 - [Enable Debug Logging in Az Powershell scripts 🌟](https://learn.microsoft.com/en-us/powershell/azure/troubleshooting?view=azps-9.0.1):
     - Add this to your az powershell script (you will see all the MSAL/OAuth2.0 Workflow within your az cmdlets): ```$DebugPreference = 'Continue'```
 - How to debug Az cmdlets from the command line 🌟:
-    - Add **-Debug** to each Az cmdlet, for example: ```Get-AzKeyVaultCertificate -VaultName "kv-wildcards-enterprise-com" -name "cert-wildcard-enterprise*" -Debug```
+    - Add **-Debug** to each Az cmdlet, for example: ```Get-AzKeyVaultCertificate -VaultName "kv-wildcards-ent-com" -name "cert-wildcard-enterprise*" -Debug```
 - How to check [permissions on a Container Blob](https://learn.microsoft.com/en-us/powershell/module/az.storage/get-azstorageblob) by using the [OAuth 2.0 Authentication](https://learn.microsoft.com/en-us/powershell/module/az.storage/new-azstoragecontext?view=azps-9.0.1#example-10-create-a-context-by-using-the-oauth-authentication):
 
     ```pwsh
@@ -1435,8 +1435,8 @@ Examples:
     az account set --subscription "Enterprise DevOps Subscription"
     az account show --output table
     Connect-AzAccount
-    $Context = New-AzStorageContext -StorageAccountName "stapp-coreclient-anon" -UseConnectedAccount
-    Get-AzStorageBlob —Context $Context -Container co-app-core-client-anon-client-anon -Blob * -Debug
+    $Context = New-AzStorageContext -StorageAccountName "stappcoreclientanon" -UseConnectedAccount
+    Get-AzStorageBlob —Context $Context -Container co-app-core-client-anon -Blob * -Debug
     ```
 
 ### Debugging App Service logs
@@ -1640,7 +1640,7 @@ Second attempt after login out and without closing the browser:
 2000-01-01T00:00:00Z     at async PipelineDefinitionController.getAll (/app/dist/pipeline-definition/pipeline-definition.controller.js:41:27)
 
 2000-01-01T00:00:00Z [Nest] 1  - 01/01/2000, 00:00:00 AM   ERROR Error calling an instance of Azure Storage QueueClient: peekMessages
-2000-01-01T00:00:00Z [Nest] 1  - 01/01/2000, 00:00:00 AM   ERROR Obtained statusCode 400 on request: GET https://stapp-coreclient-anon.queue.core.windows.net/testuser1-app-core-client-anon-client-anon-client-anon/messages?numofmessages=32&peekonly=true&timeout=30
+2000-01-01T00:00:00Z [Nest] 1  - 01/01/2000, 00:00:00 AM   ERROR Obtained statusCode 400 on request: GET https://stappcoreclientanon.queue.core.windows.net/testuser1-app-core-client-anon/messages?numofmessages=32&peekonly=true&timeout=30
 2000-01-01T00:00:00Z [Nest] 1  - 01/01/2000, 00:00:00 AM   ERROR The specifed resource name contains invalid characters.
 2000-01-01T00:00:00Z RequestId:00000000-0000-0000-0000-000000000000
 2000-01-01T00:00:00Z Time:2000-01-01T00:00:00Z

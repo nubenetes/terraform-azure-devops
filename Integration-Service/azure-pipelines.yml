@@ -138,14 +138,14 @@ stages:
   displayName: InnoSetup Build
   dependsOn: [Stage_1,Stage_2,Stage_3]
   jobs:
-  - job: createintegration-serviceExe
+  - job: createIntegrationServiceExe
     timeoutInMinutes: 25
     cancelTimeoutInMinutes: 0
     variables:
       storageAccount: $[ stageDependencies.Stage_1.sendMessage.outputs['ProduceVarStorageAccount.storageAccountOutput'] ]
       appRegisterTimestamp: $[ stageDependencies.Stage_2.appRegister.outputs['ProduceVarAppReg.appRegisterTimestampOutput'] ]
       spName: $[ stageDependencies.Stage_2.appRegister.outputs['ProduceVarAppReg.spNameOutput'] ]
-      integration-serviceRelease: $[ stageDependencies.Stage_3.mavenBuild.outputs['ProduceVarintegration-serviceRelease.integration-serviceReleaseOutput'] ]
+      integrationServiceRelease: $[ stageDependencies.Stage_3.mavenBuild.outputs['ProduceVarIntegrationServiceRelease.integrationServiceReleaseOutput'] ]
     steps:
       - template: templates/include-innosetup-build-steps.yml       # Template reference
 - stage: Stage_5     # End Message with URL
@@ -156,7 +156,7 @@ stages:
     timeoutInMinutes: 15
     cancelTimeoutInMinutes: 0
     variables:
-        BlobFileDownloadUrl: $[ stageDependencies.Stage_4.createintegration-serviceExe.outputs['ProduceVarBlobFileDownloadUrlOutput.BlobFileDownloadUrlOutput'] ]
+        BlobFileDownloadUrl: $[ stageDependencies.Stage_4.createIntegrationServiceExe.outputs['ProduceVarBlobFileDownloadUrlOutput.BlobFileDownloadUrlOutput'] ]
         storageAccount: $[ stageDependencies.Stage_1.sendMessage.outputs['ProduceVarStorageAccount.storageAccountOutput'] ]
     steps:
       - template: templates/include-stop-steps.yml       # Template reference

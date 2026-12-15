@@ -330,7 +330,7 @@ resource "azurerm_user_assigned_identity" "aks_cluster" {
 data "azurerm_key_vault" "wildcards_Enterprise_com" {
   provider            = azurerm.manualinfra
     # NOTE: The vault must be in the same subscription as the provider. If the vault is in another subscription, you must create an aliased provider for that subscription.
-  name                = "kv-wildcards-Enterprise-com"
+  name                = "kv-wildcards-ent-com"
   resource_group_name = "CertificatesResourceGroup"
 }
 

@@ -1,4 +1,4 @@
-# https://docs.microsoft.com/en-us/azure/application-gateway/key-vault-certs
+﻿# https://docs.microsoft.com/en-us/azure/application-gateway/key-vault-certs
 # Key Vault Azure role-based access control permission model:
 # - Application Gateway supports certificates referenced in Key Vault via the Role-based access control permission model. The first few steps to reference the Key Vault must be completed via **ARM template, Bicep, CLI, or PowerShell.**
 # - Specifying Azure Key Vault certificates that are subject to the role-based access control permission model is not supported via the portal.
@@ -21,8 +21,8 @@
 
 $MyApplicationGateway='agw-app-analysis-myclient-dev'
 $MyResourceGroup='rg-catalog-myclient-dev'
-$MyManagedIdentity='id-kv-app-analysis-myclient-dev'
-$MyKeyVaultName='kv-app-analysis-myclientdev'
+$MyManagedIdentity='id-kv-appanalysis-clientdev'
+$MyKeyVaultName='kv-appanalysis-clientdev'
 $MyCertificateName='cert-order-myclient-dev'
 $MyAzureSubscription='00000000-0000-0000-0000-000000000000'
 

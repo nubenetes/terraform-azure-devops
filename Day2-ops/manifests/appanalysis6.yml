@@ -95,8 +95,8 @@ spec:
       volumes:
       # - name: storage
       #   azureFile:
-      #     secretName: stappcoreclient-anon
-      #     shareName: fs-appcore-client-anon-client-anon
+      #     secretName: stappcoreclientanon
+      #     shareName: fs-appcore-client-anon
         - name: storage
           persistentVolumeClaim:
             claimName: client-anon

@@ -6,7 +6,7 @@ pool:
 
 resources:
   repositories:
-  - repository: MongoDB-Bitbucket-Repo    # https://bitbucket.org/enterprise_org_org/enterprise_engine_database/
+  - repository: MongoDB-Bitbucket-Repo    # https://bitbucket.org/enterprise_org/enterprise_engine_database/
     type: bitbucket
     endpoint: svccon-bitbucket-mongodb-collections
     name: Enterprise/enterprise_engine_database

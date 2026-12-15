@@ -35,7 +35,7 @@ variables:
   spName: $(appName)
   resourceGroup: 'rg-integration-onpremise-dev'
   rgLocation: 'northeurope'
-  storageAccount: 'st-integration-dev'
+  storageAccount: 'stintegrationdev'
   storageContainerName: 'sgcontainerintegration-servicedev1'
   blobName: 'integration-serviceinstaller'
   storageAccountTags: "env=${{ parameters.environment }}"
@@ -208,7 +208,7 @@ stages:
     - script: ls -l $(Build.ArtifactStagingDirectory)/target/
       displayName: 'ls -l $(Build.ArtifactStagingDirectory)/target/'
 
-- stage: InnoSetupBuildUploadintegration-serviceToStorageContainer
+- stage: InnoSetupBuildUploadIntegrationServiceToStorageContainer
   displayName: InnoSetup Build - Upload integration-service Installer to Storage Container - Create Download URL with SAS token
   dependsOn: [registerAppInAD]
   jobs:
@@ -326,17 +326,17 @@ stages:
         contents: '*.exe'
         targetFolder: '$(Build.ArtifactStagingDirectory)'
     - task: AzureCLI@2
-      displayName: 'run scripts/09-createStorageContainer-uploadintegration-service-OnPremInstaller-createURL.ps1'
+      displayName: 'run scripts/09-createStorageContainer-upload-integration-service-OnPremInstaller-createURL.ps1'
       inputs:
          azureSubscription: $(serviceConnection)
          scriptType: 'ps'
          scriptLocation: 'scriptPath'
-         scriptPath: 'scripts/09-createStorageContainer-uploadintegration-service-OnPremInstaller-createURL.ps1'
+         scriptPath: 'scripts/09-createStorageContainer-upload-integration-service-OnPremInstaller-createURL.ps1'
          arguments: '$(resourceGroup) $(rgLocation) $(storageAccount) $(storageContainerName) $(blobName) $(storageAccountTags) $(spName) $(Build.ArtifactStagingDirectory) $(appRegisterTimestamp)'
       name: ProduceVarBlobFileDownloadUrlOutput
 - stage: EndMessage_with_URL
   displayName: 'Put END Message in the Storage Queue with integration-service Download URL'
-  dependsOn: InnoSetupBuildUploadintegration-serviceToStorageContainer
+  dependsOn: InnoSetupBuildUploadIntegrationServiceToStorageContainer
   jobs:
   - job: sendMessage
     timeoutInMinutes: 15 # how long to run the job before automatically cancelling
@@ -344,7 +344,7 @@ stages:
     variables:
         # Use outputs in a different stage (pass variables between stages):
         # https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch#use-outputs-in-a-different-stage
-        BlobFileDownloadUrl: $[ stageDependencies.InnoSetupBuildUploadintegration-serviceToStorageContainer.BuildTheCode.outputs['ProduceVarBlobFileDownloadUrlOutput.BlobFileDownloadUrlOutput'] ]
+        BlobFileDownloadUrl: $[ stageDependencies.InnoSetupBuildUploadIntegrationServiceToStorageContainer.BuildTheCode.outputs['ProduceVarBlobFileDownloadUrlOutput.BlobFileDownloadUrlOutput'] ]
     steps:
         - task: AzureCLI@2
           displayName: 'run scripts/10-storageMessage-END-URL.ps1'

@@ -57,7 +57,7 @@
 #   }
 #   set {
 #     name  = "server.ingress.annotations.kubernetes\\.azure\\.com/tls-secret-keyvault-uri"
-#     value = "https://kv-wildcards-Enterprise-com.vault.azure.net/secrets/${local.secret_name_in_akv_with_wildcard_cert}/${data.azurerm_key_vault_secret.wildcards_Enterprise_com["${local.secret_name_in_akv_with_wildcard_cert}"].version}"
+#     value = "https://kv-wildcards-ent-com.vault.azure.net/secrets/${local.secret_name_in_akv_with_wildcard_cert}/${data.azurerm_key_vault_secret.wildcards_Enterprise_com["${local.secret_name_in_akv_with_wildcard_cert}"].version}"
 #   }
 
 #   # set {

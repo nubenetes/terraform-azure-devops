@@ -349,12 +349,12 @@ variable "mongodb_atlas_cidr_block" {
 variable "docker_registry" {
   description = "Docker Registry Server URL"
   type        = string
-  default     = "https://enterpriseappanalysiscr.azurecr.io" # "EnterpriseAppAnalysisCR"
+  default     = "https://enterpriseappanalysiscr.azurecr.io" # "enterpriseappanalysiscr"
 }
 variable "docker_registry_username" {
   description = "Docker Registry Username"
   type        = string
-  default     = "EnterpriseAppAnalysisCR"
+  default     = "enterpriseappanalysiscr"
   sensitive   = true
 }
 

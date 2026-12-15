@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.14] - 2026-12-13
+
+### Fixed
+- **Restored Undeclared `App-Core` Output Local**: Restored `local.azure_portal_url_with_resource_group` in `App-Core/terraform-manifests/modules/appcore_module/03-locals.tf` (accidentally dropped during earlier tenant anonymization), unblocking `terraform validate` across `App-Core/terraform-manifests`.
+- **Azure Key Vault & Resource Group Naming Validation**: Shortened oversized anonymized Key Vault names (`kv-wildcards-Enterprise-com` / `kv-wildcards-enterprise-com` at 27 chars → `kv-wildcards-ent-com` at 20 chars; `kv-app-analysis-myclientdev` → `kv-appanalysis-clientdev` at 24 chars) across `AKS`, `Day2-ops`, `App-Core`, `App-Catalog`, and `Shared-Infra`, unblocking `terraform validate` in `AKS` and `Day2-ops`. Replaced `<your_name>` in `App-Core/terraform-sandbox/rg.tf` with `rg-terraform-sandbox-user1-dev`.
+- **Azure Storage Account & ACR Casing/Character Fixes**: Lowercased `sttfstateEnterprisepro` → `sttfstateenterprisepro` across all 6 `configuration/shared-azure-devops-pipeline-vars.*` files, `sttfstateEnterprisedev` → `sttfstateenterprisedev` in backend comments across all 6 `providers.tf` files, `testuser1guestEnterprise` → `testuser1guestenterprise`, removed illegal hyphens from anonymized storage account names (`stappcoreclient-anon` / `stapp-coreclient-anon` → `stappcoreclientanon`, `st-integration-dev` → `stintegrationdev`), and completed lowercase normalization for remaining `Enterprise*CR` / `Enterprise*.azurecr.io` ACR references across `App-Catalog` and `App-Core`.
+- **Technical Identifier & Token Hygiene**: Restored standard Kubernetes/Helm (`argocd.argoproj.io`) and Microsoft Graph (`createdDateTime`, `deletedDateTime`, `addedDateTime`) property names in commented manifests, and cleaned duplicated anonymization tokens (`enterprise_org_org` → `enterprise_org`, `-client-anon-client-anon`, `appcclient-anon` → `appcore`).
+- **`Integration-Service/` Pipeline YAML & Filename Synchronization**:
+  - Replaced hyphenated Azure Pipelines job/variable identifiers (`createintegration-serviceExe`, `integration-serviceRelease`, `ProduceVarintegration-serviceRelease`, `InnoSetupBuildUploadintegration-serviceToStorageContainer`) with valid camelCase identifiers across `azure-pipelines.yml`, `templates/`, and `boilerplates/`.
+  - Restored the 8 expected hyphenated configuration template filenames (`app-env-dev.yml`, `app-env-qa.yml`, `app-env-uat.yml`, `app-env-pre.yml`, `app-env-res.yml`, `dev-app.yml`, `test-app.yml`, `core.yml`) and aligned `scripts/09-createStorageContainer-upload-integration-service-OnPremInstaller-createURL.ps1`, `04-getKeysFromVault.ps1`, and `08-assign-customSecurityAttributes.ps1` references across YAML pipelines.
+- **~2023 HCL Hygiene (Zero Architectural Changes)**: Disabled the unused experimental `ansible/ansible ~> 1.1.0` provider in `Day2-ops/terraform-manifests` (which lacked a `linux_amd64` registry binary and carried `kubectl` attributes) and scrubbed `REDACTED` resource references in commented examples; declared optional legacy `.tfvars` overrides `dns_child_zone` (`AKS`, `Shared-Infra`) and `azure_subscription` (`App-Catalog`).
+- **Residual Cluster & SAS Placeholder Hygiene**: Replaced residual cluster subdomain identifiers and expired demo SAS query signatures in commented examples with neutral placeholder tokens (`00000` / `00000000` / `REDACTED_SAS_SIGNATURE`).
+
+### Changed
+- **Dual-Repository Lineage Clarity (~2023 Baseline vs. 2026 Agentic Edition)**: Added an explanatory lineage notice in `README.md` (with a cross-reference in Section 13.2 and Section 16.2) and updated `GEMINI.md` so `nubenetes/terraform-azure-devops` remains faithfully locked to its authentic ~2023 architecture (`Terraform ~> 1.5.2`, `azurerm ~> 3.63.0`, `azuread ~> 2.39.0`, Service Principals, Key Vault Access Policies), while directing 2026 OIDC/CAF/WAF modernization to sibling `nubenetes/terraform-azure-devops-agentic`.
+- **AI Audit & Restoration Provenance**: Surgical forensic audit and architecture-preserving ~2023 restoration performed with **Gemini 3.1 Pro** (`7/7` standalone Terraform 2023 roots validated).
+
 ## [1.8.13] - 2026-06-19
 
 ### Changed

@@ -37,14 +37,15 @@ terraform {
       source  = "hashicorp/kubernetes"
       version = "~> 2.21.1"
     }
-    ansible = {
-      # https://www.ansible.com/blog/providing-terraform-with-that-ansible-magic
-      # https://www.ansible.com/blog/walking-on-clouds-with-ansible
-      # https://ansible29.rssing.com/chan-30085529/latest.php
-      # https://github.com/ansible/terraform-provider-ansible
-      source  = "ansible/ansible"
-      version = "~> 1.1.0"
-    }
+    # Experimental ansible/ansible provider unused in Day2-ops resources and lacks linux_amd64 registry binary on Terraform 1.5.x
+    # ansible = {
+    #   # https://www.ansible.com/blog/providing-terraform-with-that-ansible-magic
+    #   # https://www.ansible.com/blog/walking-on-clouds-with-ansible
+    #   # https://ansible29.rssing.com/chan-30085529/latest.php
+    #   # https://github.com/ansible/terraform-provider-ansible
+    #   source  = "ansible/ansible"
+    #   version = "~> 1.1.0"
+    # }
   }
   # Terraform State Storage to Azure Storage Container
   # https://www.terraform.io/language/settings/backends/configuration
@@ -53,7 +54,7 @@ terraform {
   # - however this flag has since been removed in Terraform 1.3. Microsoft Graph (and MSAL) are now enabled by default and Azure Active Directory Graph (and ADAL) can no longer be used.
   backend "azurerm" {
     #resource_group_name   = "rg-terraform-storage-dev"
-    #storage_account_name  = "sttfstateEnterprisedev"
+    #storage_account_name  = "sttfstateenterprisedev"
     #container_name        = "citfstatefilesdev"
     #key                   = "terraform-custom-.tfstate"
     #region                = "northeurope"
@@ -330,60 +331,61 @@ provider "kubernetes" {
     }
 }
 
-provider "ansible" {
-    alias                    = "europe"
-    host                     = local.deploy_Europe ? var.secret_aks_kube_config_host_europe : null
-    cluster_ca_certificate   = local.deploy_Europe ? base64decode(var.secret_aks_kube_config_cluster_ca_certificate_europe) : null
-    load_config_file         = false
-    # using kubelogin to get an AAD token for the cluster.
-    exec {
-      api_version = "client.authentication.k8s.io/v1beta1"
-      command     = "/usr/bin/kubelogin"
-      args = [
-        "get-token",
-        "AzurePublicCloud",
-        "--server-id",
-        data.azuread_service_principal.aks_aad_server.application_id, # Note: The AAD server app ID of AKS Managed AAD is always 00000000-0000-0000-0000-000000000000 in any environments.
-        "--client-id",
-        data.azuread_client_config.current.client_id,
-        #data.azuread_service_principal.azure_devops_sp.application_id,
-        #data.azurerm_client_config.current.application_id,
-        "--client-secret",
-        var.secret_azure_devops_sp,
-        "--tenant-id",
-        var.aad_tenant_id,
-        "--login",
-        "spn"
-      ]
-    }
-}
-provider "ansible" {
-    alias                    = "us"
-    host                     = local.deploy_Europe ? var.secret_aks_kube_config_host_europe : null
-    cluster_ca_certificate   = local.deploy_Europe ? base64decode(var.secret_aks_kube_config_cluster_ca_certificate_europe) : null
-    load_config_file         = false
-    # using kubelogin to get an AAD token for the cluster.
-    exec {
-      api_version = "client.authentication.k8s.io/v1beta1"
-      command     = "/usr/bin/kubelogin"
-      args = [
-        "get-token",
-        "AzurePublicCloud",
-        "--server-id",
-        data.azuread_service_principal.aks_aad_server.application_id, # Note: The AAD server app ID of AKS Managed AAD is always 00000000-0000-0000-0000-000000000000 in any environments.
-        "--client-id",
-        data.azuread_client_config.current.client_id,
-        #data.azuread_service_principal.azure_devops_sp.application_id,
-        #data.azurerm_client_config.current.application_id,
-        "--client-secret",
-        var.secret_azure_devops_sp,
-        "--tenant-id",
-        var.aad_tenant_id,
-        "--login",
-        "spn"
-      ]
-    }
-}
+# Unused experimental ansible provider blocks disabled so 2023 terraform init succeeds cleanly
+# provider "ansible" {
+#     alias                    = "europe"
+#     host                     = local.deploy_Europe ? var.secret_aks_kube_config_host_europe : null
+#     cluster_ca_certificate   = local.deploy_Europe ? base64decode(var.secret_aks_kube_config_cluster_ca_certificate_europe) : null
+#     load_config_file         = false
+#     # using kubelogin to get an AAD token for the cluster.
+#     exec {
+#       api_version = "client.authentication.k8s.io/v1beta1"
+#       command     = "/usr/bin/kubelogin"
+#       args = [
+#         "get-token",
+#         "AzurePublicCloud",
+#         "--server-id",
+#         data.azuread_service_principal.aks_aad_server.application_id, # Note: The AAD server app ID of AKS Managed AAD is always 00000000-0000-0000-0000-000000000000 in any environments.
+#         "--client-id",
+#         data.azuread_client_config.current.client_id,
+#         #data.azuread_service_principal.azure_devops_sp.application_id,
+#         #data.azurerm_client_config.current.application_id,
+#         "--client-secret",
+#         var.secret_azure_devops_sp,
+#         "--tenant-id",
+#         var.aad_tenant_id,
+#         "--login",
+#         "spn"
+#       ]
+#     }
+# }
+# provider "ansible" {
+#     alias                    = "us"
+#     host                     = local.deploy_United_States ? var.secret_aks_kube_config_host_unitedstates : null
+#     cluster_ca_certificate   = local.deploy_United_States ? base64decode(var.secret_aks_kube_config_cluster_ca_certificate_unitedstates) : null
+#     load_config_file         = false
+#     # using kubelogin to get an AAD token for the cluster.
+#     exec {
+#       api_version = "client.authentication.k8s.io/v1beta1"
+#       command     = "/usr/bin/kubelogin"
+#       args = [
+#         "get-token",
+#         "AzurePublicCloud",
+#         "--server-id",
+#         data.azuread_service_principal.aks_aad_server.application_id, # Note: The AAD server app ID of AKS Managed AAD is always 00000000-0000-0000-0000-000000000000 in any environments.
+#         "--client-id",
+#         data.azuread_client_config.current.client_id,
+#         #data.azuread_service_principal.azure_devops_sp.application_id,
+#         #data.azurerm_client_config.current.application_id,
+#         "--client-secret",
+#         var.secret_azure_devops_sp,
+#         "--tenant-id",
+#         var.aad_tenant_id,
+#         "--login",
+#         "spn"
+#       ]
+#     }
+# }
 
 ############################################################################
 # I did the following to get the AKS token:
@@ -397,9 +399,9 @@ provider "ansible" {
 
 # provider "kubectl" {
 #   load_config_file = false
-#   host = azurerm_kubernetes_cluster.REDACTED.kube_config.0.host
-#   cluster_ca_certificate = base64decode(azurerm_kubernetes_cluster.REDACTED.kube_config.0.cluster_ca_certificate)
-#   token = yamldecode(azurerm_kubernetes_cluster.REDACTED.kube_config_raw).users[0].user.token
+#   host = azurerm_kubernetes_cluster.aks_cluster.kube_config.0.host
+#   cluster_ca_certificate = base64decode(azurerm_kubernetes_cluster.aks_cluster.kube_config.0.cluster_ca_certificate)
+#   token = yamldecode(azurerm_kubernetes_cluster.aks_cluster.kube_config_raw).users[0].user.token
 # }
 
 

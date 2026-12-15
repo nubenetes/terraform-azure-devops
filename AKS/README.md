@@ -217,7 +217,7 @@ One of my favourite quotes that motivates me to implement automation:
 17. Azure DevOps Pipeline Library:
     - [Secure files](https://dev.azure.com/EnterpriseDev/Shared-Infra/_library?itemType=SecureFiles):
         - Generated SSH Public Key uploaded to [Azure DevOps Pipeline -> Library -> Secure Files](https://dev.azure.com/EnterpriseDev/Shared-Infra/_library?itemType=SecureFiles)
-18. Manually grant **'Key Vault Reader'** RBAC permissions on **[kv-wildcards-enterprise-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-enterprise-com/users)** to the following service principals (we don't want to automate the assignment of these permissions since kv-wildcards-enterprise-com belongs to a different Azure Subscription):
+18. Manually grant **'Key Vault Reader'** RBAC permissions on **[kv-wildcards-ent-com](https://portal.azure.com/#@enterprise.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/CertificatesResourceGroup/providers/Microsoft.KeyVault/vaults/kv-wildcards-ent-com/users)** to the following service principals (we don't want to automate the assignment of these permissions since kv-wildcards-ent-com belongs to a different Azure Subscription):
     1. **webapprouting-aks-dneeng**
     2. **webapprouting-aks-neeng**
     3. **webapprouting-aks-cuseng**

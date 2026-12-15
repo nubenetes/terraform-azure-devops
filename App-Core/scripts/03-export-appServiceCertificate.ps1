@@ -17,10 +17,10 @@
 # This command gets the certificate named `$certName` from the key vault named `$vaultName`. These commands access secret `$certName` and then save the content as a pfx file.
 # https://learn.microsoft.com/en-us/powershell/module/az.keyvault/Get-AzKeyVaultCertificate?view=azps-9.0.1
 #
-# Get-AzKeyVaultCertificate -VaultName "kv-wildcards-Enterprise-com" -Name "cert-wildcard-deng-Enterprise-com" -Debug
-# Get-AzKeyVaultCertificate -VaultName "kv-wildcards-Enterprise-com" -Name "cert-wildcard-Enterprise-deng" -Debug
+# Get-AzKeyVaultCertificate -VaultName "kv-wildcards-ent-com" -Name "cert-wildcard-deng-Enterprise-com" -Debug
+# Get-AzKeyVaultCertificate -VaultName "kv-wildcards-ent-com" -Name "cert-wildcard-Enterprise-deng" -Debug
 #
-# https://kv-wildcards-Enterprise-com.vault.azure.net/certificates/cert-wildcard-Enterprise-deng/00000000000000000000000000000000
+# https://kv-wildcards-ent-com.vault.azure.net/certificates/cert-wildcard-Enterprise-deng/00000000000000000000000000000000
 # issue - breaking changes in the cmdlet 'Get-AzKeyVaultSecret': https://github.com/MicrosoftDocs/azure-docs/issues/64538
 # Downloading as certificate means getting the public portion. If you want both the private key and public metadata then you can download it as secret.
 #    https://learn.microsoft.com/en-us/azure/key-vault/certificates/how-to-export-certificate

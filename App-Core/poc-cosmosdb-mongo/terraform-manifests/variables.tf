@@ -327,7 +327,7 @@ variable "docker_registry" {
 variable "docker_registry_username" {
   description = "Docker Registry Username"
   type        = string
-  default     = "EnterpriseAppcoreCR"
+  default     = "enterpriseappcorecr"
   sensitive   = true
 }
 

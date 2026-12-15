@@ -26,7 +26,7 @@ aad_developers_group_assigned_role            = "Owner" #"Contributor"
 
 # Docker
 docker_registry                               = "https://Enterprisedevtestcr.azurecr.io"
-docker_registry_username                      = "EnterpriseDevTestCR"
+docker_registry_username                      = "enterprisedevtestcr"
 
 app_docker_image_appcore_front_spa             = "Enterprisedevtestcr.azurecr.io/engine"
 app_docker_image_tag_appcore_front_spa         = "dev"
